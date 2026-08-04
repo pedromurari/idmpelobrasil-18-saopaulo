@@ -20,7 +20,6 @@ const TURMA_CONFIG = {
     endereco: "Rua Oscar Freire, 2617 cj 408 - Pinheiros, Sao Paulo",
     enderecoDefinido: true,
     esgotada: false,
-    sheetUrl: "TODO_SHEET_URL_NPA18",
     checkoutUrl: "https://checkout.institutodespertamente.shop/VCCL1O8SD7EQ",
   },
   "01ago_tarde": {
@@ -31,7 +30,6 @@ const TURMA_CONFIG = {
     endereco: "Rua Oscar Freire, 2617 cj 408 - Pinheiros, Sao Paulo",
     enderecoDefinido: true,
     esgotada: false,
-    sheetUrl: "TODO_SHEET_URL_NPA18",
     checkoutUrl: "https://checkout.institutodespertamente.shop/VCCL1O8SD7ER",
   },
 };
@@ -102,25 +100,6 @@ export const EnrollmentForm = () => {
       const phoneToSend = `55${cleanPhone}`;
 
       const urlParams = new URLSearchParams(window.location.search);
-      const sheetParams = new FormData();
-      sheetParams.append("name", name.trim());
-      sheetParams.append("phone", phoneToSend);
-      sheetParams.append("whatsapp", phoneToSend);
-      sheetParams.append(
-        "turma",
-        selectedTurma === "01ago_manha" ? "manha" : "tarde"
-      );
-      sheetParams.append("utm_source", urlParams.get("utm_source") || "");
-      sheetParams.append("utm_medium", urlParams.get("utm_medium") || "");
-      sheetParams.append("utm_campaign", urlParams.get("utm_campaign") || "");
-      sheetParams.append("utm_content", urlParams.get("utm_content") || "");
-      sheetParams.append("utm_term", urlParams.get("utm_term") || "");
-
-      await fetch(turmaConfig.sheetUrl, {
-        method: "POST",
-        body: sheetParams,
-        mode: "no-cors",
-      });
 
       fetch(`${SUPABASE_URL}/rest/v1/npa_evento_leads`, {
         method: "POST",
