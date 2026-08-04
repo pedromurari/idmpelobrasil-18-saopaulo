@@ -13,26 +13,26 @@ type TurmaOption = "01ago_manha" | "01ago_tarde" | null;
 
 const TURMA_CONFIG = {
   "01ago_manha": {
-    label: "01/08 - Manha",
-    data: "01 de Agosto",
+    label: "15/08 - Manha",
+    data: "15 de Agosto",
     diaSemana: "Sabado",
     horario: "09:00 as 13:00",
     endereco: "Rua Oscar Freire, 2617 cj 408 - Pinheiros, Sao Paulo",
     enderecoDefinido: true,
     esgotada: false,
     sheetUrl: "TODO_SHEET_URL_NPA18",
-    checkoutUrl: "TODO_CHECKOUT_URL_NPA18_MANHA",
+    checkoutUrl: "https://checkout.institutodespertamente.shop/VCCL1O8SD7EQ",
   },
   "01ago_tarde": {
-    label: "01/08 - Tarde",
-    data: "01 de Agosto",
+    label: "15/08 - Tarde",
+    data: "15 de Agosto",
     diaSemana: "Sabado",
     horario: "14:00 as 18:00",
     endereco: "Rua Oscar Freire, 2617 cj 408 - Pinheiros, Sao Paulo",
     enderecoDefinido: true,
     esgotada: false,
     sheetUrl: "TODO_SHEET_URL_NPA18",
-    checkoutUrl: "TODO_CHECKOUT_URL_NPA18_TARDE",
+    checkoutUrl: "https://checkout.institutodespertamente.shop/VCCL1O8SD7ER",
   },
 };
 
@@ -331,7 +331,7 @@ export const EnrollmentForm = () => {
         <div>
           <Label className="text-foreground font-medium flex items-center gap-2 mb-3">
             <Calendar className="h-5 w-5" />
-            Escolha sua turma - 01 de Agosto
+            Escolha sua turma - 15 de Agosto
           </Label>
           <div className="space-y-3">
             {(Object.keys(TURMA_CONFIG) as TurmaOption[])
