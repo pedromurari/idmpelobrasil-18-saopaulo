@@ -118,6 +118,19 @@ export const EnrollmentForm = () => {
         }),
       }).catch((err) => console.error("Erro ao salvar no CRM:", err));
 
+      // TODO: remover quando o insert direto no Supabase acima voltar a
+      // funcionar (bug de RLS/Data API em investigacao). Backup temporario
+      // pra nao perder lead nenhum enquanto isso.
+      fetch("/api/lead-backup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome: name.trim(),
+          whatsapp: phoneToSend,
+          turma: selectedTurma === "01ago_manha" ? "manha" : "tarde",
+        }),
+      }).catch((err) => console.error("Erro ao salvar backup do lead:", err));
+
       const eventId = `npa_lp_sao_paulo_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
       const { externalId, fbp, fbc } = MetaIdentity.getIdentity();
 
